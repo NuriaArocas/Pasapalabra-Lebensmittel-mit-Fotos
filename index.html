@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Das Lebensmittel-Rosco</title>
+<link rel="stylesheet" href="styles.css"></head>
+<body><main>
+<h1>Das Lebensmittel-Rosco</h1>
+<div class="top">
+ <div class="timerbox"><span style="font-size:12px;font-weight:750;letter-spacing:.08em">ZEIT</span><span id="clock">03:00</span></div>
+ <div class="stats"><span>✓ <b id="ok">0</b></span><span>✕ <b id="no">0</b></span><span>– <b id="skip">0</b></span></div>
+ <button id="settingsBtn">⚙ Zeit</button>
+</div>
+<div class="panel" id="settings">
+ <label for="limit">Zeitlimit:</label>
+ <select id="limit"><option value="60">1 Minute</option><option value="120">2 Minuten</option><option value="180" selected>3 Minuten</option><option value="240">4 Minuten</option><option value="300">5 Minuten</option></select>
+ <button class="blue" id="apply">Übernehmen</button>
+</div>
+<section class="panel">
+ <div id="game"><svg id="ring" viewBox="0 0 360 360" aria-label="Buchstabenkreis"></svg>
+  <div id="center"><div id="prompt">Beginnt mit A</div><div id="photo-frame"><img id="photo" alt="Lebensmittel"></div><div id="answer"></div></div>
+ </div>
+ <div id="position">1 / 26</div><div id="message">Sieh dir das Bild an und sage das Wort laut.</div>
+</section>
+<div class="controls"><button id="right" class="green">Richtig ✓</button><button id="wrong" class="red">Falsch ✕</button><button id="next" class="yellow">Weiter →</button></div>
+<div class="bottom"><button id="start" class="blue">Start</button><button id="reset">Neu starten ↻</button></div>
+<div id="finish" class="panel"><h2>Geschafft!</h2><p id="result"></p><button id="again" class="blue">Noch einmal spielen</button></div>
+<div class="note">Die Bilder sind direkt in dieser Datei gespeichert. Keine Internetverbindung nötig.</div>
+</main>
+<script src="app.js" defer></script></body></html>

@@ -1,0 +1,3 @@
+Das Lebensmittel-Rosco
+
+Abre index.html en Chrome, Edge o Firefox. No necesita instalar nada ni conectarse a internet. Mantén juntos index.html, styles.css, app.js y la carpeta images.
