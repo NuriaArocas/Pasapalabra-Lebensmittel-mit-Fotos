@@ -57,7 +57,7 @@ function advance(){
 }
 function mark(kind){
  if(marks[index]==='correct'||marks[index]==='wrong')return;
- marks[index]=kind;revealed=true;render();
+ marks[index]=kind;revealed=kind!=='skipped';render();
  $('message').textContent=kind==='correct'?'Sehr gut!':kind==='wrong'?'Weiter üben!':'Übersprungen!';
  if(advanceTimeout)clearTimeout(advanceTimeout);
  advanceTimeout=setTimeout(advance,650);
