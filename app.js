@@ -1,7 +1,7 @@
 const ITEMS=[["A", "Apfel"], ["B", "Banane"], ["C", "Cola"], ["D", "Döner"], ["E", "Ei"], ["F", "Fisch"], ["G", "Gurke"], ["H", "Honig"], ["I", "Kiwi"], ["J", "Joghurt"], ["K", "Käse"], ["L", "Limonade"], ["M", "Müsli"], ["N", "Nudeln"], ["O", "Öl"], ["P", "Pfirsich"], ["Q", "Quark"], ["R", "Reis"], ["S", "Salat"], ["T", "Tee"], ["U", "Butter"], ["V", "Vollkornbrot"], ["W", "Wasser"], ["X", "Mix"], ["Y", "Curry"], ["Z", "Zucker"]];
 const PHOTOS={"A":"images/A.jpg","B":"images/B.jpg","C":"images/C.jpg","D":"images/D.jpg","E":"images/E.jpg","F":"images/F.jpg","G":"images/G.jpg","H":"images/H.jpg","I":"images/I.jpg","J":"images/J.jpg","K":"images/K.jpg","L":"images/L.jpg","M":"images/M.jpg","N":"images/N.jpg","O":"images/O.jpg","P":"images/P.jpg","Q":"images/Q.jpg","R":"images/R.jpg","S":"images/S.jpg","T":"images/T.jpg","U":"images/U.jpg","V":"images/V.jpg","W":"images/W.jpg","X":"images/X.jpg","Y":"images/Y.jpg","Z":"images/Z.jpg"};
 const SPECIAL=new Set(['I','U','X','Y']);
-let index=0,marks=Array(26).fill(''),duration=180,left=180,timer=null,running=false,revealed=false;
+let index=0,marks=Array(26).fill(''),duration=180,left=180,timer=null,running=false,revealed=false,gameStarted=false;
 let queue=Array.from({length:26},(_,i)=>i),position=0,round=1,advanceTimeout=null;
 const $=id=>document.getElementById(id);
 function drawRing(){
@@ -18,7 +18,7 @@ function drawRing(){
 function render(){
  const [letter,word]=ITEMS[index];
  $('prompt').textContent=(SPECIAL.has(letter)?'Enthält ':'Beginnt mit ')+letter;
- $('photo').src=PHOTOS[letter];$('photo').alt='Foto: '+word;
+ if(gameStarted){$('photo').src=PHOTOS[letter];$('photo').alt='Foto: '+word;}else{$('photo').removeAttribute('src');$('photo').alt='';}
  $('answer').textContent=revealed?word:'';
  $('position').textContent='Runde '+round+' · '+(position+1)+' / '+queue.length;
  $('message').textContent=revealed?'Das Wort ist: '+word:'Sieh dir das Bild an und sage das Wort laut.';
@@ -71,10 +71,12 @@ function reset(){
 }
 function start(){
  if(running)return;
+ gameStarted=true;document.body.classList.add('playing');render();
  if($('finish').style.display==='block')reset();
  running=true;$('start').textContent='Läuft…';
  timer=setInterval(()=>{left--;updateClock();if(left<=0){finish();$('message').textContent='Die Zeit ist um!'}},1000);
 }
+$('welcomeStart').addEventListener('click',start);
 $('right').addEventListener('click',()=>mark('correct'));
 $('wrong').addEventListener('click',()=>mark('wrong'));
 $('next').addEventListener('click',()=>mark('skipped'));
